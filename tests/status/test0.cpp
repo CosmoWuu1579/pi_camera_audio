@@ -1,28 +1,52 @@
-#include <cstdint>
+#include "pi_interface/status/display.h"
+
+#include <thread>
+#include <chrono>
+#include <csignal>
 #include <cstdio>
-#include <fcntl.h>
-#include <linux/i2c-dev.h>
-#include <sys/ioctl.h>
-#include <unistd.h>
+#include <string>
 
+static volatile std::sig_atomic_t running = 1;
+static void handle_sigint(int) { running = 0; }
 int main() {
-    int fd = open("/dev/i2c-1", O_RDWR);           // open the I2C bus
-    if (fd < 0) { perror("open"); return 1; }
+    using namespace Status;
+    // Testing info.h
+    {
+        std::string path = get_path();
+        printf("Current path of image: %s\n", path.c_str());
+        set_path("poop.png");
+        path = get_path();
+        printf("New path of image: %s\n", path.c_str());
 
-    if (ioctl(fd, I2C_SLAVE, 0x3C) < 0) {          // talk to the OLED
-        perror("ioctl"); return 1;
+        std::string temp = get_cpu_temp();
+        printf("Current temp of cpu: %s\n", temp.c_str());
+
+        std::string uptime = get_up_time();
+        printf("Current uptime of pi: %s\n", uptime.c_str()); 
     }
 
-    uint8_t cmds[] = {
-        0x00,        // the bytes after this are commands
-        0x8D, 0x14,  // turn on the screen's internal power
-        0xA5,        // force every pixel on
-        0xAF         // display on
-    };
-    if (write(fd, cmds, sizeof(cmds)) != (ssize_t)sizeof(cmds)) {
-        perror("write"); return 1;
+    // Testing oled.h
+    {
+        Oled oled{};
+        oled.draw_text(0, 0, "I'm a sigma");
+        std::this_thread::sleep_for(std::chrono::seconds(2));
+        printf("Showing the actual art now\n");
+        oled.show();
+        std::this_thread::sleep_for(std::chrono::seconds(2)); 
     }
 
-    close(fd);
-    puts("OLED should be fully lit");
+    printf("The current screen should be black\n");
+    std::this_thread::sleep_for(std::chrono::seconds(2));
+    // Testing displayer.h
+    {
+        std::signal(SIGINT, handle_sigint); 
+        Displayer displayer{}; 
+        while (running) {
+            printf("Displaying status on board\n"); 
+            displayer.display_status();
+            std::this_thread::sleep_for(std::chrono::seconds(1)); 
+        }
+        printf("Stopped running cleanly\n");
+    }
+    return 0; 
 }

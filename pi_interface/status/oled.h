@@ -38,12 +38,12 @@ namespace Status {
         Oled& operator=(const Oled&) = delete; 
         ~Oled();
         void clear(); 
-        void set_pixel(int x, int y, bool on);
         void draw_text(int x, int y, const std::string& s); 
         void show(); // actually draws the stuff
     private:
         int fd; 
         std::array<uint8_t, 1024> buf{};
+        void set_pixel(int x, int y, bool on);
         void command(std::initializer_list<uint8_t> cmds); 
     };
 }
