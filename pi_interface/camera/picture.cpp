@@ -22,6 +22,25 @@ namespace Camera {
         for (int i = 0; i < SETTLING; i++) { 
             if (!cap.read(frame)) { PANIC("Camera opened but frames not read"); } 
         }
+
+        std::time_t now = std::time(nullptr);
+        std::tm local{};
+        // localtime() is not thread safe, so we use localtime_r
+        // time_t is just the counter while tm has the actual information like calendar bs
+        localtime_r(&now, &local);
+        
+        char date[16];
+        char time[16];
+        // buffer writing into a char array
+        std::strftime(date, sizeof(date), "%Y_%m_%d", &local);
+        std::strftime(time, sizeof(time), "%H_%M_%S", &local);  
+        curr_dir = PHOTO_DIR + "/" + date + "_" + time + "/";
+        std::error_code ec; 
+        std::filesystem::create_directories(curr_dir, ec);   // does nothing if it already exists
+        if (ec) {
+            fprintf(stderr, "Creating directory failed: %s\n", ec.message().c_str()); 
+        }
+
     }
 
     std::string OvCamera::take_photo() {
@@ -37,20 +56,10 @@ namespace Camera {
         // time_t is just the counter while tm has the actual information like calendar bs
         localtime_r(&now, &local);
 
-        char date[16];
         char time[16];
-        // buffer writing into a char array
-        std::strftime(date, sizeof(date), "%Y_%m_%d", &local);
         std::strftime(time, sizeof(time), "%H_%M_%S", &local);  
-        std::string dir = PHOTO_DIR + "/" + date + "/";
-        std::error_code ec; 
-        std::filesystem::create_directories(dir, ec);   // does nothing if it already exists
-        if (ec) {
-            fprintf(stderr, "Creating directory failed: %s\n", ec.message().c_str()); 
-            return ""; 
-        }
 
-        std::string new_path = dir + time + ".jpg";
+        std::string new_path = curr_dir + time + ".jpg";
         bool success = cv::imwrite(new_path, frame);
         if (!success) {
             fprintf(stderr, "Writing file failed\n");

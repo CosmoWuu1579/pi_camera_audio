@@ -12,6 +12,7 @@ namespace Camera {
         std::string take_photo(); // returns the path of the image
     private:
         cv::VideoCapture cap; 
+        std::string curr_dir; 
     };
 }
 
