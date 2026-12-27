@@ -16,7 +16,6 @@ void display() {
     using namespace Status;
     Displayer displayer{}; 
     while (running) {
-        printf("Displaying status on board\n"); 
         displayer.display_status();
         std::this_thread::sleep_for(std::chrono::seconds(1)); 
     }
