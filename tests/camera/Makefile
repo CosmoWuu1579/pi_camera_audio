@@ -2,7 +2,7 @@ ROOT     := ../..
 CXX		 := g++
 # pthread just tells ur program that it's multithreaded
 CXXFLAGS := -std=c++20 -Wall -Wextra -g -pthread
-INCLUDES = -I$(ROOT) -I$(ROOT)/pi_interface
+INCLUDES := -I$(ROOT) -I$(ROOT)/pi_interface $(shell pkg-config --cflags opencv4)
 
 LIBS     := $(shell pkg-config --libs opencv4)
 SRCS     := $(wildcard $(ROOT)/pi_interface/status/*.cpp $(ROOT)/pi_interface/camera/*.cpp)
