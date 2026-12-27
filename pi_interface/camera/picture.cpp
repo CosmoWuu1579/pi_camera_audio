@@ -80,3 +80,8 @@ namespace Camera {
 // and we specify the max-buffers and leaky-type:
 // https://gstreamer.freedesktop.org/documentation/app/appsink.html?gi-language=c 
 // video/x-raw just means it's not compressed. 
+
+// Basically each element is "what do you do to the image" while the
+// formats is basically rules that are like "you must be this format"
+// and videoconvert can do it for you. 
+// Anyways yeah that's basically how things go

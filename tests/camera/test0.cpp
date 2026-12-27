@@ -40,3 +40,10 @@ int main() {
     t1.join();
     return 0;
 }
+
+// Some potential tweaks for gst:
+// gst-launch-1.0 libcamerasrc ! video/x-raw,width=640,height=480,format=NV12,framerate=30/1 ! videoconvert ! autovideosink
+// gst-launch-1.0 libcamerasrc ! video/x-raw,width=1920,height=1080,format=NV12,framerate=30/1 ! videoconvert ! autovideosink
+
+// gst-launch-1.0 libcamerasrc brightness=0.2 contrast=1.3 saturation=0.5 ! video/x-raw,width=1296,height=972,format=NV12 ! videoconvert ! autovideosink
+// gst-launch-1.0 libcamerasrc ! video/x-raw,width=1296,height=972,format=NV12 ! videoconvert ! videoflip method=rotate-180 ! autovideosink
