@@ -25,8 +25,9 @@ $(TESTS): %: build/%
 # so like test0 for example in the above case
 # $< is the first thing to the right of the colon -> so like test0.cpp
 # in the example below
+# these are what the make depends on so that it knows whether or not to rerun
 build/%: %.cpp $(SRCS) $(HDRS)
-	mkdir -p build
+	mkdir -p build 
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $< $(SRCS) -o $@
 
 clean:
