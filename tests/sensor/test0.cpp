@@ -31,7 +31,7 @@ int main() {
     if (!ms.is_active()) { printf("FAILED: pin should be high\n"); }
 
     printf("STOP MOVING\n");
-    if (ms.wait_edge(std::chrono::seconds(30))) { printf("FAILED: falling edge counted as motion\n"); }
+    if (ms.wait_edge(std::chrono::seconds(10))) { printf("FAILED: falling edge counted as motion\n"); }
     if (ms.is_active()) { printf("FAILED: pin should be low again\n"); }
     }
     printf("Done\n");
