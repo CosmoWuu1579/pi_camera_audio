@@ -48,11 +48,10 @@ namespace Network {
                 fprintf(stderr, "Failed to make socket\n"); return;
             }
 
-            sockaddr_in server_address = {
-                .sin_family = AF_INET,
-                .sin_port = htons(port),
-                .sin_addr = { ip_address }
-            };
+            sockaddr_in server_address;
+            server_address.sin_family = AF_INET;
+            server_address.sin_port = htons(port);
+            server_address.sin_addr.s_addr = ip_address;
 
             if (connect(fd, (sockaddr*) &server_address, sizeof(sockaddr_in)) != 0) {
                 fprintf(stderr, "Failed to connect. Error: %d\n", errno); close(fd);
