@@ -1,4 +1,5 @@
 import socket, struct
+from model import Whisper
 
 class Connection:
     def __init__(self, desired_port : int = 8000):
@@ -36,6 +37,7 @@ def send_bytes(conn : socket.socket, data : bytes) -> None:
 
 
 def main():
+    model = Whisper()
     server : Connection = Connection()
     print("Waiting to connect to pi")
     (conn , address) = server.server_socket.accept()
@@ -48,9 +50,16 @@ def main():
                 wav : bytes = recv_bytes(conn)
                 with open(f"recieved{cnt}.wav", "wb") as f:
                     f.write(wav)
+                path = f"recieved{cnt}.wav"
+                text = model.run_path(path)
                 print(f"Saved new wav form into recieved{cnt}.wav")
                 cnt += 1
-                send_bytes(conn, b"Wavform recieved 2")
+                if (len(text) % 3 == 1):
+                    send_bytes(conn, f"{text} 2".encode())
+                elif len(text) % 3 == 2:
+                    send_bytes(conn, f"{text} 1".encode())
+                else:
+                    send_bytes(conn, f"{text} 0".encode())
         except ConnectionError as e:
             print(e)
 

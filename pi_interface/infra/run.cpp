@@ -50,7 +50,7 @@ namespace Pipeline {
         
         cv::Mat new_image = cv::imread(new_path);
         int num_pics = state.detector.count(new_image);
-        printf("Num pics detected: %d\n", num_pics);
+        printf("Num faces detected: %d\n", num_pics);
         if (num_pics) {
             bool success = cv::imwrite(
                 new_path.substr(0, new_path.size() - 4) + "_results.jpg", new_image
@@ -109,7 +109,7 @@ namespace Pipeline {
             Audio::play_wav(path, true); 
         }
 
-        printf("Message from python: %s\n", str.c_str());
+        printf("*** Message from python: %s\n", str.c_str());
     } // activated by recorder thread by default 
 
     void display_thread() {
