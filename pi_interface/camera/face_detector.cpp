@@ -10,7 +10,7 @@ namespace Camera {
             MODEL_PATH, 
             "",
             cv::Size(1296, 972),
-            0.8f,
+            0.7f,
             0.3f
         )) {}
     int FaceDetector::count(cv::Mat& image) {

@@ -27,8 +27,10 @@ namespace Pipeline {
             if (edge) {
                 // spawn camera_thread and wait until it finishes so that we dont take too many pics
                 printf("*** SENSOR: Motion detected!\n");
+                state.led.turn(true);
                 std::thread cam(camera_thread, std::ref(state));
                 cam.join(); 
+                state.led.turn(false);
                 state.sensor.wait_edge(std::chrono::milliseconds(0)); // clear queue
             }
             std::this_thread::sleep_for(std::chrono::seconds(1));
@@ -110,10 +112,10 @@ namespace Pipeline {
         printf("*** DISPLAY: Exited displayer gracefully\n");
     } // for the displayer - inf while loop
 
-    void run_pipeline(uint32_t pin, const std::string& ip, uint16_t port) {
+    void run_pipeline(uint32_t pin_sensor, uint32_t pin_led, const std::string& ip, uint16_t port) {
         std::signal(SIGINT, handle_sigint);
         // initial runstate
-        RunState status(pin, ip, port); 
+        RunState status(pin_sensor, pin_led, ip, port); 
         std::thread display_t(display_thread);
         std::thread sensor_t(sensor_thread, std::ref(status)); 
 

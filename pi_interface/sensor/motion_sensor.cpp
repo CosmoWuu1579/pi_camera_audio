@@ -16,7 +16,7 @@ namespace Sensor {
                             .set_edge_detection(gpiod::line::edge::BOTH))
                     .do_request() // return the actual line request object
                 ) {}
-                    
+    
     bool MotionSensor::wait(std::chrono::milliseconds timeout) {
         if (request.wait_edge_events(timeout)) {
             request.read_edge_events(events); // clear the kernel queue
@@ -38,6 +38,24 @@ namespace Sensor {
 
     bool MotionSensor::is_active() {
         return request.get_value(pin) == gpiod::line::value::ACTIVE;
+    }
+
+
+    LED::LED(uint32_t pin) : pin(pin), 
+                             request(gpiod::chip(CHIP_PATH)
+                             .prepare_request()
+                             .set_consumer("led")
+                             .add_line_settings(
+                                pin,
+                                gpiod::line_settings()
+                                    .set_direction(gpiod::line::direction::OUTPUT)
+                                    .set_output_value(gpiod::line::value::INACTIVE))
+                             .do_request()
+                            ) {} 
+    
+    void LED::turn(bool high) {
+        request.set_value(pin, high ? 
+            gpiod::line::value::ACTIVE : gpiod::line::value::INACTIVE); 
     }
 }
 

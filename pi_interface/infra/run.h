@@ -21,12 +21,14 @@ namespace Pipeline {
         std::mutex audio_lock; // syn the audio
         std::mutex camera_lock; // for taking pictures 
         Sensor::MotionSensor sensor;
+        Sensor::LED led; 
         Camera::OvCamera ov;
         Camera::FaceDetector detector; 
         Network::LaptopConnection lap; 
         std::thread network_t;
-        RunState(uint32_t pin, const std::string& ip, uint16_t port) : 
-                    sensor(pin), 
+        RunState(uint32_t pin_sensor, uint32_t pin_led, const std::string& ip, uint16_t port) : 
+                    sensor(pin_sensor),
+                    led(pin_led), 
                     ov(), 
                     detector(), 
                     lap(ip, port) {}
@@ -39,7 +41,7 @@ namespace Pipeline {
     void audio_thread(RunState& state); // activated by sensor if desired -> should block the entire duration
     void network_thread(RunState& state, std::string path); // activated by recorder thread by default 
     void display_thread(); // for the displayer - inf while loop
-    void run_pipeline(uint32_t pin, const std::string& ip, uint16_t port); 
+    void run_pipeline(uint32_t pin_sensor, uint32_t pin_led, const std::string& ip, uint16_t port); 
 }
     // future step -> use wtv the laptop says to decide what to do next 
     // attach a speech model to the python script of the laptop (do some preprocessing urself tho)

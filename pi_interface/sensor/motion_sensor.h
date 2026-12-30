@@ -17,4 +17,13 @@ namespace Sensor {
         gpiod::line_request request; 
         gpiod::edge_event_buffer events;  
     };
+
+    class LED {
+    public:
+        explicit LED(uint32_t pin);
+        void turn(bool high);
+    private:
+        uint32_t pin;
+        gpiod::line_request request; 
+    };
 }

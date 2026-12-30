@@ -10,7 +10,7 @@ namespace Camera {
     static const std::string PHOTO_DIR = "/home/cosmo/pi_hub/logs"; 
     constexpr int SETTLING = 20; // idk ai said i should do this
     OvCamera::OvCamera() : cap(
-        "libcamerasrc camera-name=/base/axi/pcie@1000120000/rp1/i2c@88000/ov5647@36 ! "
+        "libcamerasrc brightness=0.2 camera-name=/base/axi/pcie@1000120000/rp1/i2c@88000/ov5647@36 ! "
         "video/x-raw,width=1296,height=972,format=NV12 ! "
         "videoconvert ! video/x-raw,format=BGR ! "
         "appsink drop=true max-buffers=1", // TODO use leaky-type=downstream if 1.28
