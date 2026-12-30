@@ -105,6 +105,7 @@ namespace Pipeline {
             Audio::play_wav(path); 
         } else if (!str.empty() && str[str.size() - 1] == '2') {
             std::lock_guard<std::mutex> lock(state.audio_lock);
+            Audio::play_wav(path); 
             Audio::play_wav(path, true); 
         }
 
