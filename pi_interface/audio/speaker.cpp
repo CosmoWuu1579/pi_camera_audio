@@ -10,6 +10,7 @@
 // *** All of the code here assumes that waveforms are 16 bits LE
 namespace Audio {
     void amplify(std::vector<int16_t>& samples, float factor) {
+        printf("*** amplifying by %f\n", factor);
         for (int16_t& s : samples) {
             float new_s = s * factor; 
             s = std::clamp(new_s, -32768.0f, 32767.0f);
