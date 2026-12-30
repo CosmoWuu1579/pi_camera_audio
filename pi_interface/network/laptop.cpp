@@ -40,7 +40,7 @@ namespace Network {
     LaptopConnection::LaptopConnection(const std::string& ip, uint16_t port) :
         ip(ip), port(port) {    
             uint32_t ip_address; // will be in network order
-            if (inet_pton(AF_INET, ip.c_str(), (void*) &ip_address) != 1) {
+            if (inet_pton(AF_INET, ip.c_str(), &ip_address) != 1) {
                 fprintf(stderr, "Bad ip\n"); return;
             }
             fd = socket(AF_INET, SOCK_STREAM, 0); 
@@ -53,7 +53,7 @@ namespace Network {
             server_address.sin_port = htons(port);
             server_address.sin_addr.s_addr = ip_address;
 
-            if (connect(fd, (sockaddr*) &server_address, sizeof(sockaddr_in)) != 0) {
+            if (connect(fd, reinterpret_cast<const sockaddr*>(&server_address), sizeof(sockaddr_in)) != 0) {
                 fprintf(stderr, "Failed to connect. Error: %d\n", errno); close(fd);
                 fd = -1; return;
             } 
@@ -69,21 +69,21 @@ namespace Network {
         if (fd < 0) { return false; }
         uint32_t size = data.size();
         std::lock_guard<std::mutex> lock(laptop_m);
-        return send_all(fd, (uint8_t*) &size, sizeof(uint32_t))
-            && send_all(fd, (uint8_t*) data.data(), size); 
+        return send_all(fd, reinterpret_cast<uint8_t*>(&size), sizeof(uint32_t))
+            && send_all(fd, data.data(), size); 
     }
 
     bool LaptopConnection::recieve_bytes(std::vector<uint8_t>& data) {
         if (fd < 0) { return false; }
         uint32_t size;
         std::lock_guard<std::mutex> lock(laptop_m);
-        if (!recv_all(fd, (uint8_t*) &size, 4)) {
+        if (!recv_all(fd, reinterpret_cast<uint8_t*>(&size), 4)) {
             fprintf(stderr, "Receiving size failed\n");
             return false;
         }
 
         if (size > 50'000'000) { return false; } // just a quick sanity check
         data.resize(size);
-        return recv_all(fd, (uint8_t*) data.data(), size);
+        return recv_all(fd, data.data(), size);
     }
 }

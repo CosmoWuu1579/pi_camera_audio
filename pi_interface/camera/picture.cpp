@@ -7,7 +7,7 @@
 #include <filesystem>
 
 namespace Camera {
-    static const std::string PHOTO_DIR = "/home/cosmo/pi_hub/photos"; 
+    static const std::string PHOTO_DIR = "/home/cosmo/pi_hub/logs"; 
     constexpr int SETTLING = 20; // idk ai said i should do this
     OvCamera::OvCamera() : cap(
         "libcamerasrc camera-name=/base/axi/pcie@1000120000/rp1/i2c@88000/ov5647@36 ! "

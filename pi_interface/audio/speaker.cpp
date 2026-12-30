@@ -11,7 +11,7 @@ namespace Audio {
         std::ifstream file(path, std::ios::binary);
         if (!file.is_open()) { PANIC("Bad path for loading wav"); return false; }
         WavHeader header;
-        file.read((char*) &header, sizeof(WavHeader));
+        file.read(reinterpret_cast<char*>(&header), sizeof(WavHeader));
         if (!file) { return false; }
         wav.channels = header.num_channels;
         wav.sample_rate = header.sample_rate;
@@ -28,7 +28,7 @@ namespace Audio {
             fprintf(stderr, "Bad wav form for formatting %s\n", path.c_str()); return false;
         } 
         wav.samples = std::vector<int16_t>(header.sub_chunk2_size / sizeof(int16_t)); // re initialize vector
-        file.read((char*) wav.samples.data(), header.sub_chunk2_size);
+        file.read(reinterpret_cast<char*>(wav.samples.data()), header.sub_chunk2_size);
         if (!file) { return false; }
         return true; 
     }

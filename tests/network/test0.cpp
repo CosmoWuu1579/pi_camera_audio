@@ -19,7 +19,7 @@ int main() {
     std::ifstream audio_file("testing.wav", std::ios::binary);
     uint64_t file_size = std::filesystem::file_size("testing.wav");
     std::vector<uint8_t> data(file_size);
-    audio_file.read((char*) data.data(), file_size);
+    audio_file.read(reinterpret_cast<char*>(data.data()), file_size);
     if (!audio_file) {
         fprintf(stderr, "Reading gone wrong\n"); return 1;
     }

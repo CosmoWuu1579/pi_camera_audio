@@ -27,8 +27,8 @@ namespace Audio {
             .sub_chunk2_size = static_cast<uint32_t>(samples.size() * sizeof(int16_t)) // no need to multiply by num_channels since it's part of samples
         };
 
-        file.write((char*) &header, sizeof(header));
-        file.write((char*) samples.data(), samples.size() * sizeof(int16_t));
+        file.write(reinterpret_cast<const char*>(&header), sizeof(header));
+        file.write(reinterpret_cast<const char*>(samples.data()), samples.size() * sizeof(int16_t));
         file.close();
         return !file.fail(); 
     }
