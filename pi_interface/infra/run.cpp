@@ -30,10 +30,10 @@ namespace Pipeline {
                 state.led.turn(true);
                 std::thread cam(camera_thread, std::ref(state));
                 cam.join(); 
-                state.led.turn(false);
                 state.sensor.wait_edge(std::chrono::milliseconds(0)); // clear queue
             }
             std::this_thread::sleep_for(std::chrono::seconds(1));
+            state.led.turn(false);
         }
 
         printf("*** Exiting sensor loop gracefully\n"); 

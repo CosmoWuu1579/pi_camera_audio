@@ -41,16 +41,18 @@ def main():
     (conn , address) = server.server_socket.accept()
     print(f"Connected to address {address}")
     with conn: # we use `with` so that even with an error, the conn.close() gets called
-        cnt : int = 0
-        while True:
-            print("Waiting for a new wave form")
-            wav : bytes = recv_bytes(conn)
-            with open(f"recieved{cnt}.wav", "wb") as f:
-                f.write(wav)
-            print(f"Saved new wav form into recieved{cnt}.wav")
-            cnt += 1
-            send_bytes(conn, b"Wavform recieved")
-
+        try:
+            cnt : int = 0
+            while True:
+                print("Waiting for a new wave form")
+                wav : bytes = recv_bytes(conn)
+                with open(f"recieved{cnt}.wav", "wb") as f:
+                    f.write(wav)
+                print(f"Saved new wav form into recieved{cnt}.wav")
+                cnt += 1
+                send_bytes(conn, b"Wavform recieved")
+        except ConnectionError as e:
+            print(e)
 
 if __name__ == "__main__":
     main()
