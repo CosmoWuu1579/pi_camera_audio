@@ -26,6 +26,7 @@ namespace Pipeline {
         Camera::FaceDetector detector; 
         Network::LaptopConnection lap; 
         std::thread network_t;
+        uint16_t cnt = 0;
         RunState(uint32_t pin_sensor, uint32_t pin_led, const std::string& ip, uint16_t port) : 
                     sensor(pin_sensor),
                     led(pin_led), 

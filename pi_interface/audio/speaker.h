@@ -31,6 +31,6 @@ namespace Audio {
         uint32_t sample_rate;
         std::vector<int16_t> samples;  
     };
-    bool play_wav(const std::string &path);
+    bool play_wav(const std::string &path, bool amplify = false);
     static_assert(sizeof(WavHeader) == 44, "Size of Wavheader"); 
 }

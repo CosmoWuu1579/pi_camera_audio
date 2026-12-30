@@ -5,8 +5,23 @@
 #include <vector>
 #include <fstream>
 #include <cstring>
+#include <algorithm>
+#include <cstdlib>
 // *** All of the code here assumes that waveforms are 16 bits LE
 namespace Audio {
+    void amplify(std::vector<int16_t>& samples, float factor) {
+        for (int16_t& s : samples) {
+            float new_s = s * factor; 
+            s = std::clamp(new_s, -32768.0f, 32767.0f);
+        }
+    }
+
+    void normalize(std::vector<int16_t>& samples) {
+        int peak = 0;
+        for (int16_t s : samples) { peak = std::max(peak, std::abs((int) s)); }
+        if (peak > 0) { amplify(samples, std::min(32767.0f/ peak, 4.0f)); }
+    }
+
     static bool load_wav(const std::string &path, Wav& wav) {
         std::ifstream file(path, std::ios::binary);
         if (!file.is_open()) { PANIC("Bad path for loading wav"); return false; }
@@ -33,10 +48,14 @@ namespace Audio {
         return true; 
     }
 
-    bool play_wav(const std::string &path) {
+    bool play_wav(const std::string &path, bool amplify) {
         Wav wav; 
         if (!load_wav(path, wav)) {
             fprintf(stderr, "Bad frame for path %s\n", path.c_str()); return false; 
+        }
+
+        if (amplify) {
+            normalize(wav.samples);
         }
         // Open device
         snd_pcm_t *pcm;

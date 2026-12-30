@@ -62,7 +62,8 @@ namespace Pipeline {
     } // activated by sensor -> block for taking pic and then unlock for detection 
 
     void audio_thread(RunState& state) {
-        std::string new_path = state.get_dir() + "output.wav";
+        std::string new_path = state.get_dir() + std::to_string(state.cnt++) 
+                            + "output.wav";
         {
             std::lock_guard<std::mutex> lock(state.audio_lock); 
             bool status = Audio::play_wav(PROMPT_PATH);
@@ -99,6 +100,14 @@ namespace Pipeline {
         }
         
         std::string str(new_data.begin(), new_data.end());
+        if (!str.empty() && str[str.size() - 1] == '1') {
+            std::lock_guard<std::mutex> lock(state.audio_lock);
+            Audio::play_wav(path); 
+        } else if (!str.empty() && str[str.size() - 1] == '2') {
+            std::lock_guard<std::mutex> lock(state.audio_lock);
+            Audio::play_wav(path, true); 
+        }
+        
         printf("Message from python: %s\n", str.c_str());
     } // activated by recorder thread by default 
 

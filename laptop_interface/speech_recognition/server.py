@@ -50,7 +50,7 @@ def main():
                     f.write(wav)
                 print(f"Saved new wav form into recieved{cnt}.wav")
                 cnt += 1
-                send_bytes(conn, b"Wavform recieved")
+                send_bytes(conn, b"Wavform recieved 1")
         except ConnectionError as e:
             print(e)
 
