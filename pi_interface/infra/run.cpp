@@ -48,6 +48,7 @@ namespace Pipeline {
         
         cv::Mat new_image = cv::imread(new_path);
         int num_pics = state.detector.count(new_image);
+        printf("Num pics detected: %d\n", num_pics);
         if (num_pics) {
             bool success = cv::imwrite(
                 new_path.substr(0, new_path.size() - 4) + "_results.jpg", new_image
