@@ -19,7 +19,7 @@ namespace Audio {
     void normalize(std::vector<int16_t>& samples) {
         int peak = 0;
         for (int16_t s : samples) { peak = std::max(peak, std::abs((int) s)); }
-        if (peak > 0) { amplify(samples, std::min(32767.0f/ peak, 4.0f)); }
+        if (peak > 0) { amplify(samples, std::min(32767.0f/ peak, 10.0f)); }
     }
 
     static bool load_wav(const std::string &path, Wav& wav) {

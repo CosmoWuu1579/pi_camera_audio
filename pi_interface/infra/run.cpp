@@ -107,7 +107,7 @@ namespace Pipeline {
             std::lock_guard<std::mutex> lock(state.audio_lock);
             Audio::play_wav(path, true); 
         }
-        
+
         printf("Message from python: %s\n", str.c_str());
     } // activated by recorder thread by default 
 
